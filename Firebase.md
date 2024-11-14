@@ -4,4 +4,4 @@
 
 On a high level, we use 
 
-- [[Firestore]] - Stores data in collections
+- `Firestore` - Stores data in collections

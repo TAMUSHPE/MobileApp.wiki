@@ -133,6 +133,10 @@ A major advantage to cloud storage is that it essentially has a built-in CDN (co
 
 # Functions
 
+Firebase Cloud Functions serve as our primary backend for performing operations that a user should not be able to perform on their device. Because theoretically anyone could connect to our database and do what they want, we don't give everyone access to create/modify/delete just anything. Cloud Functions create API endpoints that our app can call which do those modifications securely and in a way that doesn't allow the user to do whatever they want.
+
+A good example of how we use cloud functions is with SHPE events. When a user signs in to an event, their app sends a request to a cloud function named `eventSignIn`. This then takes the time of the request, location the user gives, and calculates points accordingly. We would not want a user's device to do this on their own, because that would mean that anyone with basic JavaScript knowledge could sign into any event they want or even give themselves 1,000,000,000 points. Because of this, we use the cloud function to do the work instead.
+
 # Auth
 
 The firebase Auth service handles logging into the app. We use both OAuth (sign-in with google) and email services. OAuth is used for the TAMU accounts because it makes things a lot simpler and email is used for guest-accounts.

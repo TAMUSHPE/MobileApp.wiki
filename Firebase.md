@@ -10,6 +10,8 @@ On a high level, this is an overview of all of the services we use:
 - [Functions](#Functions) - Creates API endpoints that can be called from the app.
 - [Auth](#Auth) - Handles authentication in the app through email and OAuth.
 
+Each of these services 
+
 # Firestore
 
 Firestore is where the majority of app data is stored. This includes user information, committee info, event logs, and anything else that can be stored in a JSON format. JSON files are essentially text representations of Javascript Objects. If you're coming from a python background, these are very similar to dictionaries. The following is an example of a document that might be stored in firestore:
@@ -105,7 +107,7 @@ users
                ------privateInfo
 ```
 
-## Subcollections
+## File Paths and Subcollections
 
 Each individual Firestore document represents one JSON object, but they can also store **subcollections**. These are collections that are inside of documents. This can be useful if something needs a logical list of documents or if certain information requires different access permissions.
 

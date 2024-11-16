@@ -127,7 +127,9 @@ Collections and documents have a special rule where a file path *must* be altern
 
 # Storage
 
-Firebase Cloud Storage is where we store **blob data**. This includes things like images, pdf files, and database backups. 
+Firebase Cloud Storage is where we store **blob data**. This includes things like images, pdf files, and database backups. Compared to Firestore's subcollecttion structure, its file structure is a lot closer to a traditional file system. There are directories and files that the directories contain. Directories can also contain other directories.
+
+A major advantage to cloud storage is that it essentially has a built-in CDN (content delivery network) and every file has a link associated with it. This means that pictures can be put in the app relatively easily.
 
 # Functions
 

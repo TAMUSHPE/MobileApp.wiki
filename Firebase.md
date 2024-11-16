@@ -107,7 +107,21 @@ users
 
 ## Subcollections
 
-Firestore documents
+Each individual Firestore document represents one JSON object, but they can also store **subcollections**. These are collections that are inside of documents. This can be useful if something needs a logical list of documents or if certain information requires different access permissions.
+
+SHPE Events are a good example of why someone would need to use subcollections. Each event has a document with a unique ID for that specific event. These events must also track who has signed in to collect points, so they have a subcollection named "logs" which stores information about who has signed in.
+
+Users use subcollections as well because a user may have private information that is useful to the app or officers, but other users should not see. This includes things like emails or push-notification tokens.
+
+Collections and documents have a special rule where a file path *must* be alternating between collection and document and there must be an even number of tokens in a *single* file path. This also means there must be an odd number of tokens for a collection. Here are some examples:
+
+- Valid file paths
+    - collection/document
+    - collection/document/subcollection/document
+- Invalid file paths
+    - document
+    - collection/document/document
+    - document/document
 
 # Storage
 

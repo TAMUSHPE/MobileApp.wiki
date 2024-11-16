@@ -130,3 +130,7 @@ Collections and documents have a special rule where a file path *must* be altern
 # Functions
 
 # Auth
+
+The firebase Auth service handles logging into the app. We use both OAuth (sign-in with google) and email services. OAuth is used for the TAMU accounts because it makes things a lot simpler and email is used for guest-accounts.
+
+- Note that OAuth does not work with Expo Go, meaning if you work with Expo Go you *need* to sign in with a generic account.  

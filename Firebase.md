@@ -14,7 +14,7 @@ Each of these services
 
 # Firestore
 
-Firestore is where the majority of app data is stored. This includes user information, committee info, event logs, and anything else that can be stored in a JSON format. JSON files are essentially text representations of Javascript Objects. If you're coming from a python background, these are very similar to dictionaries. The following is an example of a document that might be stored in firestore:
+Firestore is where the majority of **text data** is stored. This includes user information, committee info, event logs, and anything else that can be stored in a JSON format. JSON files are essentially text representations of Javascript Objects. If you're coming from a python background, these are very similar to dictionaries. The following is an example of a document that might be stored in firestore:
 
 ```js
 {
@@ -126,6 +126,8 @@ Collections and documents have a special rule where a file path *must* be altern
     - document/document
 
 # Storage
+
+Firebase Cloud Storage is where we store **blob data**. This includes things like images, pdf files, and database backups. 
 
 # Functions
 

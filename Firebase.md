@@ -142,3 +142,7 @@ A good example of how we use cloud functions is with SHPE events. When a user si
 The firebase Auth service handles logging into the app. We use both OAuth (sign-in with google) and email services. OAuth is used for the TAMU accounts because it makes things a lot simpler and email is used for guest-accounts.
 
 - Note that OAuth does not work with Expo Go, meaning if you work with Expo Go you *need* to sign in with a generic account.  
+
+# Code Examples
+
+Theory is great and all, but doing things practically is also pretty good. 

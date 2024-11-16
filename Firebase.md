@@ -12,7 +12,7 @@ On a high level, this is an overview of all of the services we use:
 
 Each of these services 
 
-# Firestore
+## Firestore
 
 Firestore is where the majority of **text data** is stored. This includes user information, committee info, event logs, and anything else that can be stored in a JSON format. JSON files are essentially text representations of Javascript Objects. If you're coming from a python background, these are very similar to dictionaries. The following is an example of a document that might be stored in firestore:
 
@@ -107,7 +107,7 @@ users
                ------privateInfo
 ```
 
-## File Paths and Subcollections
+### File Paths and Subcollections
 
 Each individual Firestore document represents one JSON object, but they can also store **subcollections**. These are collections that are inside of documents. This can be useful if something needs a logical list of documents or if certain information requires different access permissions.
 
@@ -125,19 +125,19 @@ Collections and documents have a special rule where a file path *must* be altern
     - collection/document/document
     - document/document
 
-# Storage
+## Storage
 
 Firebase Cloud Storage is where we store **blob data**. This includes things like images, pdf files, and database backups. Compared to Firestore's subcollecttion structure, its file structure is a lot closer to a traditional file system. There are directories and files that the directories contain. Directories can also contain other directories.
 
 A major advantage to cloud storage is that it essentially has a built-in CDN (content delivery network) and every file has a link associated with it. This means that pictures can be put in the app relatively easily.
 
-# Functions
+## Functions
 
 Firebase Cloud Functions serve as our primary backend for performing operations that a user should not be able to perform on their device. Because theoretically anyone could connect to our database and do what they want, we don't give everyone access to create/modify/delete just anything. Cloud Functions create API endpoints that our app can call which do those modifications securely and in a way that doesn't allow the user to do whatever they want.
 
 A good example of how we use cloud functions is with SHPE events. When a user signs in to an event, their app sends a request to a cloud function named `eventSignIn`. This then takes the time of the request, location the user gives, and calculates points accordingly. We would not want a user's device to do this on their own, because that would mean that anyone with basic JavaScript knowledge could sign into any event they want or even give themselves 1,000,000,000 points. Because of this, we use the cloud function to do the work instead.
 
-# Auth
+## Auth
 
 The firebase Auth service handles logging into the app. We use both OAuth (sign-in with google) and email services. OAuth is used for the TAMU accounts because it makes things a lot simpler and email is used for guest-accounts.
 
